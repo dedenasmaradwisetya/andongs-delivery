@@ -1,0 +1,65 @@
+/* D1A252000_Deden Asmara Dwi Setya
+   Andong’s Delivery - penyempurnaan tampilan (dimuat paling akhir, hanya mengubah gaya, bukan fungsi) */
+
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+::selection { background: rgba(0, 168, 90, .25); }
+
+/* Fokus yang jelas untuk keyboard */
+a:focus-visible, button:focus-visible, .tombol:focus-visible, summary:focus-visible {
+    outline: 3px solid rgba(0, 168, 90, .55); outline-offset: 2px; border-radius: 10px;
+}
+input:focus, select:focus, textarea:focus {
+    outline: none; border-color: var(--hijau) !important; box-shadow: 0 0 0 4px rgba(0, 168, 90, .18);
+}
+input, select, textarea { transition: border-color .15s, box-shadow .15s; }
+
+/* Kartu: sudut lebih halus dan bayangan lembut */
+.kartu { border-radius: 18px; box-shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 4px 14px rgba(16, 24, 40, .06); }
+[data-tema="malam"] .kartu { box-shadow: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 6px 18px rgba(0, 0, 0, .35); border: 1px solid rgba(255, 255, 255, .06); }
+
+/* Tombol */
+.tombol { border-radius: 12px; font-weight: 700; letter-spacing: .1px; transition: transform .12s, box-shadow .15s, background .15s; box-shadow: 0 2px 6px rgba(0, 0, 0, .18); }
+.tombol:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(0, 0, 0, .22); }
+.tombol:active { transform: translateY(0) scale(.98); }
+.tombol.garis, .tombol.abu { box-shadow: none; }
+
+/* Daftar restoran (Makan Dong) */
+.kartu-resto, .kartu-resto-mini { transition: transform .15s, box-shadow .15s; gap: 14px; }
+.kartu-resto:hover, .kartu-resto-mini:hover { transform: translateY(-2px); }
+.kartu-resto { padding: 14px 16px; }
+.isi-resto strong { font-size: 16px; line-height: 1.3; }
+.isi-resto small { line-height: 1.45; }
+.logo-resto { width: 56px; height: 56px; border-radius: 16px; box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+.logo-resto.logo-gambar { background: #fff; padding: 6px; border: 1px solid rgba(0, 0, 0, .06); }
+.logo-resto.logo-gambar img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 8px; }
+#cari-resto { border-radius: 12px; padding: 12px 14px; }
+
+/* Lencana dan label kecil lebih terbaca */
+.lencana { border-radius: 999px; font-weight: 700; }
+.lencana-diskon { border-radius: 999px; padding: 1px 8px; }
+
+/* Mode malam: kontras teks lebih baik */
+[data-tema="malam"] { --teks-pudar: #a8b3ba; --garis: #2c3a33; }
+[data-tema="malam"] .teks-hijau { color: #5fe39a; }
+
+/* Menu bawah dan header */
+.menu-bawah { backdrop-filter: blur(10px); }
+.menu-bawah a.aktif { font-weight: 800; }
+.atas { box-shadow: 0 6px 18px rgba(0, 80, 45, .18); }
+
+/* Layar lebar: isi sedikit lebih lega, tidak mengubah susunan */
+@media (min-width: 1200px) {
+    .isi-resto strong { font-size: 17px; }
+}
+
+/* Hormati pengguna yang mematikan animasi */
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+/* Logo Andong’s menggantikan nanas pada hiasan halaman tamu */
+.nanas-melayang .logo-melayang { width: 1.6em; height: 1.6em; border-radius: 50%; object-fit: cover; display: block; box-shadow: 0 2px 6px rgba(0, 0, 0, .25); opacity: .9; }
+.kaki-subang .logo-kecil { width: 1.3em; height: 1.3em; border-radius: 50%; vertical-align: -0.25em; object-fit: cover; }
+
+/* Logo Andong’s di kartu beranda menggantikan ilustrasi Sisingaan */
+.kartu img.logo-beranda { display: block; width: 168px; height: 168px; margin: 6px auto 4px; border-radius: 50%; object-fit: cover; background: transparent; box-shadow: 0 6px 18px rgba(0, 0, 0, .3); }

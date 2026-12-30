@@ -1,0 +1,148 @@
+/* =========================================================
+   Panel Admin - Hayu Subang
+   Tampilan lebar untuk laptop (menu di samping),
+   di HP menu berubah jadi baris yang bisa digeser.
+   ========================================================= */
+body { background: var(--latar); }
+.panel-admin { display: grid; grid-template-columns: 236px 1fr; min-height: 100vh; }
+
+/* ---------- Menu samping ---------- */
+.samping-admin { background: linear-gradient(180deg, #156b3d, #1f9254 60%, #2e9b57); color: #fff; padding: 18px 12px;
+    position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+.merek-admin { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; padding: 4px 8px 18px; }
+.merek-admin .ikon-nanas { width: 38px; height: 38px; background: #fff; border-radius: 12px; padding: 4px; }
+.merek-admin b { display: block; font-size: 18px; }
+.merek-admin small { display: block; opacity: .8; font-size: 14px; }
+.menu-admin { display: flex; flex-direction: column; gap: 2px; }
+.menu-admin a { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; color: rgba(255,255,255,.88);
+    text-decoration: none; font-size: 16px; font-weight: 600; }
+.menu-admin a:hover { background: rgba(255,255,255,.12); color: #fff; }
+.menu-admin a.aktif { background: #fff; color: var(--hijau-tua); }
+.menu-admin .ikon { width: 22px; text-align: center; }
+.menu-admin .label { flex: 1; }
+.badge-admin { background: var(--nanas); color: #3a2a00; border-radius: 999px; padding: 1px 8px; font-size: 14px; font-weight: 800; }
+
+/* ---------- Bagian utama ---------- */
+.utama-admin { min-width: 0; }
+.atas-admin { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 24px;
+    background: var(--kartu); border-bottom: 1px solid var(--garis); position: sticky; top: 0; z-index: 500; }
+.atas-admin h1 { margin: 2px 0 0; font-size: 24px; }
+.atas-admin .kanan { display: flex; align-items: center; gap: 8px; }
+.isi-admin { padding: 20px 24px 40px; max-width: 1200px; }
+
+@media (max-width: 860px) {
+    .panel-admin { grid-template-columns: 1fr; }
+    .samping-admin { position: sticky; top: 0; height: auto; z-index: 600; padding: 10px 10px 8px; }
+    .merek-admin { padding: 0 4px 8px; }
+    .menu-admin { flex-direction: row; overflow-x: auto; gap: 4px; padding-bottom: 2px; }
+    .menu-admin a { white-space: nowrap; padding: 8px 10px; font-size: 15px; }
+    .atas-admin { position: static; padding: 12px 14px; }
+    .isi-admin { padding: 14px 12px 40px; }
+}
+
+/* ---------- Kartu angka ---------- */
+.grid-angka { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.kotak-angka { background: var(--kartu); border-radius: var(--radius); box-shadow: var(--bayangan); padding: 14px 16px;
+    border-left: 4px solid var(--hijau); color: inherit; text-decoration: none; display: block; }
+a.kotak-angka:hover { text-decoration: none; transform: translateY(-1px); }
+.kotak-angka small { color: var(--teks-pudar); font-size: 14px; display: block; }
+.kotak-angka b { font-size: 28px; display: block; margin: 2px 0; }
+.kotak-angka .ket { font-size: 14px; color: var(--teks-pudar); }
+.kotak-angka.kuning { border-left-color: var(--nanas); }
+.kotak-angka.biru { border-left-color: var(--biru); }
+.kotak-angka.merah { border-left-color: var(--merah); }
+.kotak-angka.oranye { border-left-color: var(--oranye); }
+
+.dua-panel { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; align-items: start; }
+.dua-sama { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+@media (max-width: 960px) { .dua-panel, .dua-sama { grid-template-columns: 1fr; } }
+.judul-kartu { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+.judul-kartu h2 { font-size: 18px; margin: 0; }
+
+/* ---------- Grafik batang sederhana ---------- */
+.grafik { display: flex; align-items: flex-end; gap: 8px; height: 170px; padding-top: 8px; }
+.grafik .kol { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-width: 0; }
+.grafik .batang { width: 100%; max-width: 42px; background: var(--hijau); border-radius: 6px 6px 0 0; min-height: 3px; position: relative; }
+.grafik .batang span { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-size: 13px; font-weight: 700; white-space: nowrap; }
+.grafik .tgl { font-size: 13px; color: var(--teks-pudar); margin-top: 6px; white-space: nowrap; }
+.grafik .kol.hari-ini .batang { background: var(--nanas); }
+
+/* ---------- Tabel ---------- */
+.bungkus-tabel { overflow-x: auto; margin: 0 -4px; }
+.tabel-admin { width: 100%; border-collapse: collapse; font-size: 16px; }
+.tabel-admin th { text-align: left; font-size: 14px; text-transform: uppercase; letter-spacing: .03em; color: var(--teks-pudar);
+    padding: 8px 10px; border-bottom: 2px solid var(--garis); white-space: nowrap; }
+.tabel-admin td { padding: 10px; border-bottom: 1px solid var(--garis); vertical-align: middle; }
+.tabel-admin tr:hover td { background: var(--latar); }
+.tabel-admin .angka { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tabel-admin .ringkas { white-space: nowrap; }
+.orang { display: flex; align-items: center; gap: 10px; min-width: 180px; }
+.orang small { display: block; color: var(--teks-pudar); }
+
+/* ---------- Penyaring ---------- */
+.saring { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; margin-bottom: 14px; }
+.saring label { font-size: 14px; color: var(--teks-pudar); display: block; margin-bottom: 3px; }
+.saring input, .saring select { padding: 9px 10px; border-radius: 10px; border: 1px solid var(--garis); background: var(--kartu);
+    color: var(--teks); font: inherit; font-size: 16px; }
+.saring .cari { flex: 1; min-width: 200px; }
+.saring .cari input { width: 100%; }
+
+/* ---------- Status ---------- */
+.status-akun { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 14px; font-weight: 700; white-space: nowrap; }
+.status-akun.aktif { background: var(--hijau-muda); color: var(--hijau-tua); }
+.status-akun.nonaktif { background: var(--merah-muda); color: var(--merah); }
+.status-akun.online { background: #dcfce7; color: #15803d; }
+.status-akun.menunggu { background: #fff6e0; color: #8a5a00; }
+.status-akun.biru { background: var(--biru-muda); color: var(--biru); }
+.status-akun.abu { background: var(--abu); color: var(--teks-pudar); }
+[data-tema="malam"] .status-akun.online { background: rgba(34,197,94,.15); color: #4ade80; }
+[data-tema="malam"] .status-akun.menunggu { background: rgba(245,184,0,.15); color: #f5c84a; }
+
+/* ---------- Detail ---------- */
+.profil-admin { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.profil-admin h2 { margin: 0; font-size: 22px; }
+.daftar-info { display: grid; grid-template-columns: 150px 1fr; gap: 8px 12px; font-size: 16px; margin: 0; }
+.daftar-info dt { color: var(--teks-pudar); }
+.daftar-info dd { margin: 0; font-weight: 600; word-break: break-word; }
+.aksi-baris { display: flex; flex-wrap: wrap; gap: 8px; }
+.form-admin { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+.form-admin .penuh { grid-column: 1 / -1; }
+.form-admin label { font-size: 15px; font-weight: 700; display: block; margin-bottom: 4px; }
+.form-admin input, .form-admin select, .form-admin textarea { width: 100%; padding: 10px 12px; border-radius: 10px;
+    border: 1px solid var(--garis); background: var(--kartu); color: var(--teks); font: inherit; }
+.form-admin small { color: var(--teks-pudar); font-size: 14px; }
+.form-admin .centang { display: flex; gap: 6px; flex-wrap: wrap; }
+.form-admin .centang label { font-weight: 600; display: flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid var(--garis); border-radius: 999px; }
+.form-admin .centang input { width: auto; }
+@media (max-width: 640px) { .form-admin { grid-template-columns: 1fr; } .daftar-info { grid-template-columns: 1fr; } .daftar-info dd { margin-bottom: 6px; } }
+
+.halaman-nomor { margin-top: 12px; display: flex; justify-content: center; }
+.halaman-nomor nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.halaman-nomor a, .halaman-nomor span { padding: 6px 11px; border-radius: 8px; background: var(--kartu); box-shadow: var(--bayangan); font-size: 15px; }
+.halaman-nomor .aktif-hal { background: var(--hijau); color: #fff; }
+
+.peta-admin { height: 340px; border-radius: 12px; overflow: hidden; }
+.tautan-tabel { font-weight: 700; }
+.kecil-pudar { font-size: 14px; color: var(--teks-pudar); }
+.isi-keluhan { white-space: pre-line; background: var(--latar); padding: 10px 12px; border-radius: 10px; margin: 8px 0; }
+.tanggapan-admin { border-left: 4px solid var(--hijau); background: var(--hijau-muda); padding: 10px 12px; border-radius: 0 10px 10px 0; margin: 8px 0; white-space: pre-line; }
+details.lipat-admin summary { cursor: pointer; font-weight: 700; color: var(--hijau-tua); }
+.baris-ringkas { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--garis); color: inherit; text-decoration: none; }
+.baris-ringkas:last-child { border-bottom: 0; }
+.baris-ringkas:hover { text-decoration: none; background: var(--latar); }
+.baris-ringkas .tengah { flex: 1; min-width: 0; }
+.baris-ringkas .tengah b { display: block; font-size: 16px; }
+.baris-ringkas .tengah small { display: block; color: var(--teks-pudar); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mt { margin-top: 16px; }
+.hasil-cari-admin { margin-top: 6px; max-height: 220px; overflow-y: auto; }
+.hasil-cari-admin .baris-ringkas { width: 100%; background: none; border: 0; border-bottom: 1px solid var(--garis); text-align: left; cursor: pointer; font: inherit; color: inherit; padding: 8px 4px; }
+
+/* ---------- Tampilan HP dipilih (tombol 📱) di layar lebar: panel selebar HP ---------- */
+html[data-tampilan="hp"] .panel-admin { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; box-shadow: 0 0 0 1px var(--garis); }
+html[data-tampilan="hp"] .samping-admin { position: sticky; top: 0; height: auto; z-index: 600; padding: 10px 10px 8px; }
+html[data-tampilan="hp"] .merek-admin { padding: 0 4px 8px; }
+html[data-tampilan="hp"] .menu-admin { flex-direction: row; overflow-x: auto; gap: 4px; padding-bottom: 2px; }
+html[data-tampilan="hp"] .menu-admin a { white-space: nowrap; padding: 8px 10px; font-size: 15px; }
+html[data-tampilan="hp"] .atas-admin { position: static; padding: 12px 14px; }
+html[data-tampilan="hp"] .isi-admin { padding: 14px 12px 40px; }
+html[data-tampilan="hp"] .dua-panel, html[data-tampilan="hp"] .dua-sama, html[data-tampilan="hp"] .form-admin { grid-template-columns: 1fr; }
